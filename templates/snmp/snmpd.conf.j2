@@ -12,7 +12,7 @@ rouser {{ snmp_user }} priv
      [snmp_agentaddress_protocol.ipv4] | product(snmp_ipv4_hosts, [snmp_agentaddress_port.ipv4]) | map('join', ':') | list
    + [snmp_agentaddress_protocol.ipv6] | product(snmp_ipv6_hosts, [snmp_agentaddress_port.ipv6]) | map('join', ':') | list %}
 {% if snmp_agentaddresses | length > 0 %}
-agentAddress {{ snmp_agentaddresses | join(',') }}
+# agentAddress {{ snmp_agentaddresses | join(',') }}
 {% endif %}
 
 {% if snmp_location | default('', true) | length > 0 %}
